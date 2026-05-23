@@ -1,0 +1,422 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1rem 0}
+.header{text-align:center;margin-bottom:1.5rem}
+.header h1{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.header p{font-size:14px;color:var(--color-text-secondary);margin-top:4px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.controls input{flex:1;min-width:160px;padding:8px 12px;font-size:14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.lang-tabs{display:flex;gap:6px;flex-wrap:wrap}
+
+.tab{padding:7px 16px;font-size:13px;font-weight:500;border:2px solid transparent;border-radius:20px;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .18s}
+.tab.all.active{background:#F1EFE8;color:#2C2C2A;border-color:#5F5E5A}
+.tab.en.active{background:#E6F1FB;color:#0C447C;border-color:#185FA5}
+.tab.zh.active{background:#FCEBEB;color:#791F1F;border-color:#A32D2D}
+.tab.km.active{background:#EAF3DE;color:#27500A;border-color:#3B6D11}
+.tab.ar.active{background:#FAEEDA;color:#633806;border-color:#854F0B}
+.tab.es.active{background:#EEEDFE;color:#3C3489;border-color:#534AB7}
+
+.tab.all:not(.active):hover{background:#F1EFE8;color:#444441}
+.tab.en:not(.active):hover{background:#E6F1FB;color:#185FA5}
+.tab.zh:not(.active):hover{background:#FCEBEB;color:#A32D2D}
+.tab.km:not(.active):hover{background:#EAF3DE;color:#3B6D11}
+.tab.ar:not(.active):hover{background:#FAEEDA;color:#854F0B}
+.tab.es:not(.active):hover{background:#EEEDFE;color:#534AB7}
+
+.cat-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.cat-btn{padding:4px 12px;font-size:12px;border:0.5px solid var(--color-border-tertiary);border-radius:20px;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .15s}
+.cat-btn.active{background:var(--color-background-success);color:var(--color-text-success);border-color:var(--color-border-success)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:1rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem;text-align:center}
+.stat-num{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem;transition:border-color .15s}
+.card:hover{border-color:var(--color-border-secondary)}
+.card.en{border-left:3px solid #185FA5;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.zh{border-left:3px solid #A32D2D;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.km{border-left:3px solid #3B6D11;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.ar{border-left:3px solid #854F0B;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.es{border-left:3px solid #534AB7;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.word{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.badge{font-size:11px;padding:3px 9px;border-radius:10px;white-space:nowrap;font-weight:500}
+.badge.en{background:#E6F1FB;color:#0C447C}
+.badge.zh{background:#FCEBEB;color:#791F1F}
+.badge.km{background:#EAF3DE;color:#27500A}
+.badge.ar{background:#FAEEDA;color:#633806}
+.badge.es{background:#EEEDFE;color:#3C3489}
+
+.pronun{font-size:12px;color:var(--color-text-secondary);font-style:italic;margin-bottom:4px}
+.meaning{font-size:12px;color:var(--color-text-tertiary)}
+.idn{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-top:4px}
+.empty{text-align:center;padding:3rem;color:var(--color-text-secondary);font-size:14px}
+
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1rem;padding:.75rem 1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary)}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+</style>
+<div class="wrap">
+<h2 class="sr-only">Dasbor kosakata 5 bahasa dunia dengan arti dalam bahasa Indonesia</h2>
+<div class="header">
+  <h1>Dasbor Kosakata Dunia</h1>
+  <p>Lebih dari 210 kosakata dalam 5 bahasa dengan arti bahasa Indonesia</p>
+</div>
+
+<div class="legend">
+  <span style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-right:4px">Warna bahasa:</span>
+  <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div>Inggris</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#A32D2D"></div>Mandarin</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#3B6D11"></div>Khmer</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#854F0B"></div>Arab</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#534AB7"></div>Spanyol</div>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Cari kata, arti, atau cara baca...">
+</div>
+<div class="lang-tabs" id="langTabs"></div>
+<div style="height:12px"></div>
+<div class="cat-bar" id="catBar"></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="grid"></div>
+</div>
+<script>
+const LANGS=[
+  {id:'all',label:'Semua Bahasa'},
+  {id:'en',label:'🇬🇧 Inggris'},
+  {id:'zh',label:'🇨🇳 Mandarin'},
+  {id:'km',label:'🇰🇭 Khmer'},
+  {id:'ar',label:'🇸🇦 Arab'},
+  {id:'es',label:'🇪🇸 Spanyol'},
+];
+const langNames={en:'Inggris',zh:'Mandarin',km:'Khmer',ar:'Arab',es:'Spanyol'};
+
+const DATA=[
+  {id:'en',cat:'Makanan',word:'Food',pron:'fuud',idn:'Makanan'},
+  {id:'en',cat:'Makanan',word:'Water',pron:'wo-ter',idn:'Air'},
+  {id:'en',cat:'Makanan',word:'Rice',pron:'rais',idn:'Nasi'},
+  {id:'en',cat:'Makanan',word:'Bread',pron:'bred',idn:'Roti'},
+  {id:'en',cat:'Makanan',word:'Meat',pron:'miit',idn:'Daging'},
+  {id:'en',cat:'Makanan',word:'Fish',pron:'fisy',idn:'Ikan'},
+  {id:'en',cat:'Makanan',word:'Egg',pron:'eg',idn:'Telur'},
+  {id:'en',cat:'Makanan',word:'Milk',pron:'milk',idn:'Susu'},
+  {id:'en',cat:'Makanan',word:'Fruit',pron:'fruut',idn:'Buah'},
+  {id:'en',cat:'Makanan',word:'Vegetable',pron:'ve-ji-te-bel',idn:'Sayuran'},
+  {id:'en',cat:'Makanan',word:'Sugar',pron:'syu-ger',idn:'Gula'},
+  {id:'en',cat:'Makanan',word:'Salt',pron:'solt',idn:'Garam'},
+  {id:'zh',cat:'Makanan',word:'食物',pron:'shí wù',idn:'Makanan'},
+  {id:'zh',cat:'Makanan',word:'水',pron:'shuǐ',idn:'Air'},
+  {id:'zh',cat:'Makanan',word:'米饭',pron:'mǐ fàn',idn:'Nasi'},
+  {id:'zh',cat:'Makanan',word:'面包',pron:'miàn bāo',idn:'Roti'},
+  {id:'zh',cat:'Makanan',word:'肉',pron:'ròu',idn:'Daging'},
+  {id:'zh',cat:'Makanan',word:'鱼',pron:'yú',idn:'Ikan'},
+  {id:'zh',cat:'Makanan',word:'鸡蛋',pron:'jī dàn',idn:'Telur'},
+  {id:'zh',cat:'Makanan',word:'牛奶',pron:'niú nǎi',idn:'Susu'},
+  {id:'zh',cat:'Makanan',word:'水果',pron:'shuǐ guǒ',idn:'Buah'},
+  {id:'zh',cat:'Makanan',word:'蔬菜',pron:'shū cài',idn:'Sayuran'},
+  {id:'km',cat:'Makanan',word:'អាហារ',pron:'aa-haar',idn:'Makanan'},
+  {id:'km',cat:'Makanan',word:'ទឹក',pron:'tuk',idn:'Air'},
+  {id:'km',cat:'Makanan',word:'បាយ',pron:'baay',idn:'Nasi'},
+  {id:'km',cat:'Makanan',word:'នំប៉័ង',pron:'nom-pang',idn:'Roti'},
+  {id:'km',cat:'Makanan',word:'សាច់',pron:'sach',idn:'Daging'},
+  {id:'km',cat:'Makanan',word:'ត្រី',pron:'trey',idn:'Ikan'},
+  {id:'km',cat:'Makanan',word:'ស្លៃ',pron:'slaay',idn:'Telur'},
+  {id:'km',cat:'Makanan',word:'ដោះគោ',pron:'doh-ko',idn:'Susu'},
+  {id:'km',cat:'Makanan',word:'ផ្លែឈើ',pron:'plae-cheu',idn:'Buah'},
+  {id:'ar',cat:'Makanan',word:'طعام',pron:'tha-aam',idn:'Makanan'},
+  {id:'ar',cat:'Makanan',word:'ماء',pron:'maa\'',idn:'Air'},
+  {id:'ar',cat:'Makanan',word:'أرز',pron:'u-ruz',idn:'Nasi'},
+  {id:'ar',cat:'Makanan',word:'خبز',pron:'khubz',idn:'Roti'},
+  {id:'ar',cat:'Makanan',word:'لحم',pron:'lahm',idn:'Daging'},
+  {id:'ar',cat:'Makanan',word:'سمك',pron:'sa-mak',idn:'Ikan'},
+  {id:'ar',cat:'Makanan',word:'بيضة',pron:'bay-dha',idn:'Telur'},
+  {id:'ar',cat:'Makanan',word:'حليب',pron:'ha-liib',idn:'Susu'},
+  {id:'ar',cat:'Makanan',word:'فاكهة',pron:'faa-ki-ha',idn:'Buah'},
+  {id:'es',cat:'Makanan',word:'Comida',pron:'ko-mi-da',idn:'Makanan'},
+  {id:'es',cat:'Makanan',word:'Agua',pron:'a-gua',idn:'Air'},
+  {id:'es',cat:'Makanan',word:'Arroz',pron:'a-rros',idn:'Nasi'},
+  {id:'es',cat:'Makanan',word:'Pan',pron:'pan',idn:'Roti'},
+  {id:'es',cat:'Makanan',word:'Carne',pron:'kar-ne',idn:'Daging'},
+  {id:'es',cat:'Makanan',word:'Pescado',pron:'pes-ka-do',idn:'Ikan'},
+  {id:'es',cat:'Makanan',word:'Huevo',pron:'hue-vo',idn:'Telur'},
+  {id:'es',cat:'Makanan',word:'Leche',pron:'le-che',idn:'Susu'},
+  {id:'es',cat:'Makanan',word:'Fruta',pron:'fru-ta',idn:'Buah'},
+  {id:'en',cat:'Angka',word:'One',pron:'wan',idn:'Satu'},
+  {id:'en',cat:'Angka',word:'Two',pron:'tuu',idn:'Dua'},
+  {id:'en',cat:'Angka',word:'Three',pron:'thrii',idn:'Tiga'},
+  {id:'en',cat:'Angka',word:'Four',pron:'for',idn:'Empat'},
+  {id:'en',cat:'Angka',word:'Five',pron:'faiv',idn:'Lima'},
+  {id:'en',cat:'Angka',word:'Ten',pron:'ten',idn:'Sepuluh'},
+  {id:'en',cat:'Angka',word:'Hundred',pron:'han-dred',idn:'Seratus'},
+  {id:'zh',cat:'Angka',word:'一',pron:'yī',idn:'Satu'},
+  {id:'zh',cat:'Angka',word:'二',pron:'èr',idn:'Dua'},
+  {id:'zh',cat:'Angka',word:'三',pron:'sān',idn:'Tiga'},
+  {id:'zh',cat:'Angka',word:'四',pron:'sì',idn:'Empat'},
+  {id:'zh',cat:'Angka',word:'五',pron:'wǔ',idn:'Lima'},
+  {id:'zh',cat:'Angka',word:'十',pron:'shí',idn:'Sepuluh'},
+  {id:'zh',cat:'Angka',word:'百',pron:'bǎi',idn:'Seratus'},
+  {id:'km',cat:'Angka',word:'មួយ',pron:'muoy',idn:'Satu'},
+  {id:'km',cat:'Angka',word:'ពីរ',pron:'pii',idn:'Dua'},
+  {id:'km',cat:'Angka',word:'បី',pron:'bei',idn:'Tiga'},
+  {id:'km',cat:'Angka',word:'បួន',pron:'buon',idn:'Empat'},
+  {id:'km',cat:'Angka',word:'ប្រាំ',pron:'pram',idn:'Lima'},
+  {id:'km',cat:'Angka',word:'ដប់',pron:'dop',idn:'Sepuluh'},
+  {id:'ar',cat:'Angka',word:'واحد',pron:'waa-hid',idn:'Satu'},
+  {id:'ar',cat:'Angka',word:'اثنان',pron:'ith-naan',idn:'Dua'},
+  {id:'ar',cat:'Angka',word:'ثلاثة',pron:'tha-laa-tha',idn:'Tiga'},
+  {id:'ar',cat:'Angka',word:'أربعة',pron:'ar-ba-a',idn:'Empat'},
+  {id:'ar',cat:'Angka',word:'خمسة',pron:'kham-sa',idn:'Lima'},
+  {id:'ar',cat:'Angka',word:'عشرة',pron:'a-sha-ra',idn:'Sepuluh'},
+  {id:'es',cat:'Angka',word:'Uno',pron:'u-no',idn:'Satu'},
+  {id:'es',cat:'Angka',word:'Dos',pron:'dos',idn:'Dua'},
+  {id:'es',cat:'Angka',word:'Tres',pron:'tres',idn:'Tiga'},
+  {id:'es',cat:'Angka',word:'Cuatro',pron:'kua-tro',idn:'Empat'},
+  {id:'es',cat:'Angka',word:'Cinco',pron:'sin-ko',idn:'Lima'},
+  {id:'es',cat:'Angka',word:'Diez',pron:'dyez',idn:'Sepuluh'},
+  {id:'en',cat:'Keluarga',word:'Mother',pron:'ma-ther',idn:'Ibu'},
+  {id:'en',cat:'Keluarga',word:'Father',pron:'fa-ther',idn:'Ayah'},
+  {id:'en',cat:'Keluarga',word:'Sister',pron:'sis-ter',idn:'Kakak/Adik Perempuan'},
+  {id:'en',cat:'Keluarga',word:'Brother',pron:'bra-ther',idn:'Kakak/Adik Laki-laki'},
+  {id:'en',cat:'Keluarga',word:'Family',pron:'fa-mi-li',idn:'Keluarga'},
+  {id:'en',cat:'Keluarga',word:'Child',pron:'chaild',idn:'Anak'},
+  {id:'en',cat:'Keluarga',word:'Husband',pron:'haz-band',idn:'Suami'},
+  {id:'en',cat:'Keluarga',word:'Wife',pron:'waif',idn:'Istri'},
+  {id:'zh',cat:'Keluarga',word:'妈妈',pron:'mā ma',idn:'Ibu'},
+  {id:'zh',cat:'Keluarga',word:'爸爸',pron:'bà ba',idn:'Ayah'},
+  {id:'zh',cat:'Keluarga',word:'姐姐',pron:'jiě jie',idn:'Kakak Perempuan'},
+  {id:'zh',cat:'Keluarga',word:'哥哥',pron:'gē ge',idn:'Kakak Laki-laki'},
+  {id:'zh',cat:'Keluarga',word:'家庭',pron:'jiā tíng',idn:'Keluarga'},
+  {id:'zh',cat:'Keluarga',word:'孩子',pron:'hái zi',idn:'Anak'},
+  {id:'km',cat:'Keluarga',word:'ម្តាយ',pron:'m-daay',idn:'Ibu'},
+  {id:'km',cat:'Keluarga',word:'ឪពុក',pron:'oo-puk',idn:'Ayah'},
+  {id:'km',cat:'Keluarga',word:'បងស្រី',pron:'bong-srey',idn:'Kakak Perempuan'},
+  {id:'km',cat:'Keluarga',word:'គ្រួសារ',pron:'kruosaar',idn:'Keluarga'},
+  {id:'km',cat:'Keluarga',word:'កូន',pron:'koon',idn:'Anak'},
+  {id:'ar',cat:'Keluarga',word:'أم',pron:'umm',idn:'Ibu'},
+  {id:'ar',cat:'Keluarga',word:'أب',pron:'ab',idn:'Ayah'},
+  {id:'ar',cat:'Keluarga',word:'أخت',pron:'ukht',idn:'Saudara Perempuan'},
+  {id:'ar',cat:'Keluarga',word:'أخ',pron:'akh',idn:'Saudara Laki-laki'},
+  {id:'ar',cat:'Keluarga',word:'عائلة',pron:'aa-i-la',idn:'Keluarga'},
+  {id:'ar',cat:'Keluarga',word:'زوج',pron:'zauj',idn:'Suami'},
+  {id:'ar',cat:'Keluarga',word:'زوجة',pron:'zau-ja',idn:'Istri'},
+  {id:'es',cat:'Keluarga',word:'Madre',pron:'ma-dre',idn:'Ibu'},
+  {id:'es',cat:'Keluarga',word:'Padre',pron:'pa-dre',idn:'Ayah'},
+  {id:'es',cat:'Keluarga',word:'Hermana',pron:'er-ma-na',idn:'Saudara Perempuan'},
+  {id:'es',cat:'Keluarga',word:'Hermano',pron:'er-ma-no',idn:'Saudara Laki-laki'},
+  {id:'es',cat:'Keluarga',word:'Familia',pron:'fa-mi-lya',idn:'Keluarga'},
+  {id:'es',cat:'Keluarga',word:'Esposo',pron:'es-po-so',idn:'Suami'},
+  {id:'es',cat:'Keluarga',word:'Esposa',pron:'es-po-sa',idn:'Istri'},
+  {id:'en',cat:'Warna',word:'Red',pron:'red',idn:'Merah'},
+  {id:'en',cat:'Warna',word:'Blue',pron:'bluu',idn:'Biru'},
+  {id:'en',cat:'Warna',word:'Green',pron:'griin',idn:'Hijau'},
+  {id:'en',cat:'Warna',word:'Yellow',pron:'ye-lo',idn:'Kuning'},
+  {id:'en',cat:'Warna',word:'White',pron:'wait',idn:'Putih'},
+  {id:'en',cat:'Warna',word:'Black',pron:'blak',idn:'Hitam'},
+  {id:'zh',cat:'Warna',word:'红色',pron:'hóng sè',idn:'Merah'},
+  {id:'zh',cat:'Warna',word:'蓝色',pron:'lán sè',idn:'Biru'},
+  {id:'zh',cat:'Warna',word:'绿色',pron:'lǜ sè',idn:'Hijau'},
+  {id:'zh',cat:'Warna',word:'黄色',pron:'huáng sè',idn:'Kuning'},
+  {id:'zh',cat:'Warna',word:'白色',pron:'bái sè',idn:'Putih'},
+  {id:'zh',cat:'Warna',word:'黑色',pron:'hēi sè',idn:'Hitam'},
+  {id:'km',cat:'Warna',word:'ក្រហម',pron:'kra-hom',idn:'Merah'},
+  {id:'km',cat:'Warna',word:'ខៀវ',pron:'khiev',idn:'Biru'},
+  {id:'km',cat:'Warna',word:'បៃតង',pron:'bai-tong',idn:'Hijau'},
+  {id:'km',cat:'Warna',word:'លឿង',pron:'leuang',idn:'Kuning'},
+  {id:'km',cat:'Warna',word:'ស',pron:'saw',idn:'Putih'},
+  {id:'km',cat:'Warna',word:'ខ្មៅ',pron:'kmaw',idn:'Hitam'},
+  {id:'ar',cat:'Warna',word:'أحمر',pron:'ah-mar',idn:'Merah'},
+  {id:'ar',cat:'Warna',word:'أزرق',pron:'az-raq',idn:'Biru'},
+  {id:'ar',cat:'Warna',word:'أخضر',pron:'akh-dhar',idn:'Hijau'},
+  {id:'ar',cat:'Warna',word:'أصفر',pron:'as-far',idn:'Kuning'},
+  {id:'ar',cat:'Warna',word:'أبيض',pron:'a-bidh',idn:'Putih'},
+  {id:'ar',cat:'Warna',word:'أسود',pron:'a-sud',idn:'Hitam'},
+  {id:'es',cat:'Warna',word:'Rojo',pron:'ro-kho',idn:'Merah'},
+  {id:'es',cat:'Warna',word:'Azul',pron:'a-zul',idn:'Biru'},
+  {id:'es',cat:'Warna',word:'Verde',pron:'ver-de',idn:'Hijau'},
+  {id:'es',cat:'Warna',word:'Amarillo',pron:'a-ma-ri-yo',idn:'Kuning'},
+  {id:'es',cat:'Warna',word:'Blanco',pron:'blan-ko',idn:'Putih'},
+  {id:'es',cat:'Warna',word:'Negro',pron:'ne-gro',idn:'Hitam'},
+  {id:'en',cat:'Sapaan',word:'Hello',pron:'he-lo',idn:'Halo'},
+  {id:'en',cat:'Sapaan',word:'Goodbye',pron:'gud-bai',idn:'Selamat Tinggal'},
+  {id:'en',cat:'Sapaan',word:'Thank you',pron:'thengk yuu',idn:'Terima Kasih'},
+  {id:'en',cat:'Sapaan',word:'Please',pron:'pliiz',idn:'Tolong'},
+  {id:'en',cat:'Sapaan',word:'Sorry',pron:'so-ri',idn:'Maaf'},
+  {id:'en',cat:'Sapaan',word:'Yes',pron:'yes',idn:'Ya'},
+  {id:'en',cat:'Sapaan',word:'No',pron:'no',idn:'Tidak'},
+  {id:'zh',cat:'Sapaan',word:'你好',pron:'nǐ hǎo',idn:'Halo'},
+  {id:'zh',cat:'Sapaan',word:'再见',pron:'zài jiàn',idn:'Selamat Tinggal'},
+  {id:'zh',cat:'Sapaan',word:'谢谢',pron:'xiè xie',idn:'Terima Kasih'},
+  {id:'zh',cat:'Sapaan',word:'请',pron:'qǐng',idn:'Tolong / Silakan'},
+  {id:'zh',cat:'Sapaan',word:'对不起',pron:'duì bu qǐ',idn:'Maaf'},
+  {id:'zh',cat:'Sapaan',word:'是',pron:'shì',idn:'Ya'},
+  {id:'zh',cat:'Sapaan',word:'不',pron:'bù',idn:'Tidak'},
+  {id:'km',cat:'Sapaan',word:'សួស្ដី',pron:'sua-s-day',idn:'Halo'},
+  {id:'km',cat:'Sapaan',word:'លាហើយ',pron:'lia-haey',idn:'Selamat Tinggal'},
+  {id:'km',cat:'Sapaan',word:'អរគុណ',pron:'a-kun',idn:'Terima Kasih'},
+  {id:'km',cat:'Sapaan',word:'សូម',pron:'soom',idn:'Tolong / Mohon'},
+  {id:'km',cat:'Sapaan',word:'ទោស',pron:'toos',idn:'Maaf'},
+  {id:'km',cat:'Sapaan',word:'បាទ/ចាស',pron:'baat/jas',idn:'Ya'},
+  {id:'km',cat:'Sapaan',word:'ទេ',pron:'te',idn:'Tidak'},
+  {id:'ar',cat:'Sapaan',word:'مرحبا',pron:'mar-ha-ban',idn:'Halo'},
+  {id:'ar',cat:'Sapaan',word:'مع السلامة',pron:'ma-as-sa-la-ma',idn:'Selamat Tinggal'},
+  {id:'ar',cat:'Sapaan',word:'شكرا',pron:'syuk-ran',idn:'Terima Kasih'},
+  {id:'ar',cat:'Sapaan',word:'من فضلك',pron:'min fadh-lik',idn:'Tolong'},
+  {id:'ar',cat:'Sapaan',word:'آسف',pron:'aa-sif',idn:'Maaf'},
+  {id:'ar',cat:'Sapaan',word:'نعم',pron:'na-am',idn:'Ya'},
+  {id:'ar',cat:'Sapaan',word:'لا',pron:'laa',idn:'Tidak'},
+  {id:'es',cat:'Sapaan',word:'Hola',pron:'o-la',idn:'Halo'},
+  {id:'es',cat:'Sapaan',word:'Adiós',pron:'a-dyos',idn:'Selamat Tinggal'},
+  {id:'es',cat:'Sapaan',word:'Gracias',pron:'gra-syas',idn:'Terima Kasih'},
+  {id:'es',cat:'Sapaan',word:'Por favor',pron:'por fa-vor',idn:'Tolong'},
+  {id:'es',cat:'Sapaan',word:'Lo siento',pron:'lo-syen-to',idn:'Maaf'},
+  {id:'es',cat:'Sapaan',word:'Sí',pron:'si',idn:'Ya'},
+  {id:'es',cat:'Sapaan',word:'No',pron:'no',idn:'Tidak'},
+  {id:'en',cat:'Tubuh',word:'Head',pron:'hed',idn:'Kepala'},
+  {id:'en',cat:'Tubuh',word:'Eye',pron:'ai',idn:'Mata'},
+  {id:'en',cat:'Tubuh',word:'Nose',pron:'nouz',idn:'Hidung'},
+  {id:'en',cat:'Tubuh',word:'Mouth',pron:'mauth',idn:'Mulut'},
+  {id:'en',cat:'Tubuh',word:'Hand',pron:'hand',idn:'Tangan'},
+  {id:'en',cat:'Tubuh',word:'Foot',pron:'fut',idn:'Kaki'},
+  {id:'en',cat:'Tubuh',word:'Heart',pron:'hart',idn:'Jantung'},
+  {id:'zh',cat:'Tubuh',word:'头',pron:'tóu',idn:'Kepala'},
+  {id:'zh',cat:'Tubuh',word:'眼睛',pron:'yǎn jing',idn:'Mata'},
+  {id:'zh',cat:'Tubuh',word:'鼻子',pron:'bí zi',idn:'Hidung'},
+  {id:'zh',cat:'Tubuh',word:'嘴巴',pron:'zuǐ ba',idn:'Mulut'},
+  {id:'zh',cat:'Tubuh',word:'手',pron:'shǒu',idn:'Tangan'},
+  {id:'zh',cat:'Tubuh',word:'脚',pron:'jiǎo',idn:'Kaki'},
+  {id:'km',cat:'Tubuh',word:'ក្បាល',pron:'k-baal',idn:'Kepala'},
+  {id:'km',cat:'Tubuh',word:'ភ្នែក',pron:'phnek',idn:'Mata'},
+  {id:'km',cat:'Tubuh',word:'ច្រមុះ',pron:'cra-moh',idn:'Hidung'},
+  {id:'km',cat:'Tubuh',word:'មាត់',pron:'moat',idn:'Mulut'},
+  {id:'km',cat:'Tubuh',word:'ដៃ',pron:'day',idn:'Tangan'},
+  {id:'km',cat:'Tubuh',word:'ជើង',pron:'cheung',idn:'Kaki'},
+  {id:'ar',cat:'Tubuh',word:'رأس',pron:'ra\'s',idn:'Kepala'},
+  {id:'ar',cat:'Tubuh',word:'عين',pron:'ayn',idn:'Mata'},
+  {id:'ar',cat:'Tubuh',word:'أنف',pron:'anf',idn:'Hidung'},
+  {id:'ar',cat:'Tubuh',word:'فم',pron:'fam',idn:'Mulut'},
+  {id:'ar',cat:'Tubuh',word:'يد',pron:'yad',idn:'Tangan'},
+  {id:'ar',cat:'Tubuh',word:'قدم',pron:'qa-dam',idn:'Kaki'},
+  {id:'es',cat:'Tubuh',word:'Cabeza',pron:'ka-be-sa',idn:'Kepala'},
+  {id:'es',cat:'Tubuh',word:'Ojo',pron:'o-kho',idn:'Mata'},
+  {id:'es',cat:'Tubuh',word:'Nariz',pron:'na-ris',idn:'Hidung'},
+  {id:'es',cat:'Tubuh',word:'Boca',pron:'bo-ka',idn:'Mulut'},
+  {id:'es',cat:'Tubuh',word:'Mano',pron:'ma-no',idn:'Tangan'},
+  {id:'es',cat:'Tubuh',word:'Pie',pron:'pye',idn:'Kaki'},
+  {id:'en',cat:'Alam',word:'Sun',pron:'san',idn:'Matahari'},
+  {id:'en',cat:'Alam',word:'Moon',pron:'muun',idn:'Bulan'},
+  {id:'en',cat:'Alam',word:'Star',pron:'star',idn:'Bintang'},
+  {id:'en',cat:'Alam',word:'Rain',pron:'reyn',idn:'Hujan'},
+  {id:'en',cat:'Alam',word:'Tree',pron:'trii',idn:'Pohon'},
+  {id:'en',cat:'Alam',word:'Mountain',pron:'maun-tin',idn:'Gunung'},
+  {id:'en',cat:'Alam',word:'Sea',pron:'sii',idn:'Laut'},
+  {id:'zh',cat:'Alam',word:'太阳',pron:'tài yáng',idn:'Matahari'},
+  {id:'zh',cat:'Alam',word:'月亮',pron:'yuè liàng',idn:'Bulan'},
+  {id:'zh',cat:'Alam',word:'星星',pron:'xīng xing',idn:'Bintang'},
+  {id:'zh',cat:'Alam',word:'雨',pron:'yǔ',idn:'Hujan'},
+  {id:'zh',cat:'Alam',word:'树',pron:'shù',idn:'Pohon'},
+  {id:'zh',cat:'Alam',word:'山',pron:'shān',idn:'Gunung'},
+  {id:'zh',cat:'Alam',word:'海',pron:'hǎi',idn:'Laut'},
+  {id:'km',cat:'Alam',word:'ព្រះអាទិត្យ',pron:'preah-aa-tit',idn:'Matahari'},
+  {id:'km',cat:'Alam',word:'ព្រះច័ន្ទ',pron:'preah-chan',idn:'Bulan'},
+  {id:'km',cat:'Alam',word:'ភ្លៀង',pron:'pleang',idn:'Hujan'},
+  {id:'km',cat:'Alam',word:'ដើមឈើ',pron:'daem-cheu',idn:'Pohon'},
+  {id:'km',cat:'Alam',word:'ភ្នំ',pron:'phnom',idn:'Gunung'},
+  {id:'km',cat:'Alam',word:'សមុទ្រ',pron:'sa-mot',idn:'Laut'},
+  {id:'ar',cat:'Alam',word:'شمس',pron:'syams',idn:'Matahari'},
+  {id:'ar',cat:'Alam',word:'قمر',pron:'qa-mar',idn:'Bulan'},
+  {id:'ar',cat:'Alam',word:'نجمة',pron:'naj-ma',idn:'Bintang'},
+  {id:'ar',cat:'Alam',word:'مطر',pron:'ma-tar',idn:'Hujan'},
+  {id:'ar',cat:'Alam',word:'شجرة',pron:'sya-ja-ra',idn:'Pohon'},
+  {id:'ar',cat:'Alam',word:'جبل',pron:'ja-bal',idn:'Gunung'},
+  {id:'ar',cat:'Alam',word:'بحر',pron:'bahr',idn:'Laut'},
+  {id:'es',cat:'Alam',word:'Sol',pron:'sol',idn:'Matahari'},
+  {id:'es',cat:'Alam',word:'Luna',pron:'lu-na',idn:'Bulan'},
+  {id:'es',cat:'Alam',word:'Estrella',pron:'es-tre-ya',idn:'Bintang'},
+  {id:'es',cat:'Alam',word:'Lluvia',pron:'yu-vya',idn:'Hujan'},
+  {id:'es',cat:'Alam',word:'Árbol',pron:'ar-bol',idn:'Pohon'},
+  {id:'es',cat:'Alam',word:'Montaña',pron:'mon-ta-nya',idn:'Gunung'},
+  {id:'es',cat:'Alam',word:'Mar',pron:'mar',idn:'Laut'},
+  {id:'en',cat:'Waktu',word:'Day',pron:'dei',idn:'Hari'},
+  {id:'en',cat:'Waktu',word:'Night',pron:'nait',idn:'Malam'},
+  {id:'en',cat:'Waktu',word:'Morning',pron:'mor-ning',idn:'Pagi'},
+  {id:'en',cat:'Waktu',word:'Week',pron:'wiik',idn:'Minggu'},
+  {id:'en',cat:'Waktu',word:'Month',pron:'manth',idn:'Bulan'},
+  {id:'en',cat:'Waktu',word:'Year',pron:'yir',idn:'Tahun'},
+  {id:'zh',cat:'Waktu',word:'天',pron:'tiān',idn:'Hari'},
+  {id:'zh',cat:'Waktu',word:'晚上',pron:'wǎn shàng',idn:'Malam'},
+  {id:'zh',cat:'Waktu',word:'早上',pron:'zǎo shàng',idn:'Pagi'},
+  {id:'zh',cat:'Waktu',word:'周',pron:'zhōu',idn:'Minggu'},
+  {id:'zh',cat:'Waktu',word:'月',pron:'yuè',idn:'Bulan'},
+  {id:'zh',cat:'Waktu',word:'年',pron:'nián',idn:'Tahun'},
+  {id:'km',cat:'Waktu',word:'ថ្ងៃ',pron:'thngai',idn:'Hari'},
+  {id:'km',cat:'Waktu',word:'យប់',pron:'yup',idn:'Malam'},
+  {id:'km',cat:'Waktu',word:'ព្រឹក',pron:'pruk',idn:'Pagi'},
+  {id:'km',cat:'Waktu',word:'សប្ដាហ៍',pron:'sap-da',idn:'Minggu'},
+  {id:'km',cat:'Waktu',word:'ខែ',pron:'khae',idn:'Bulan'},
+  {id:'km',cat:'Waktu',word:'ឆ្នាំ',pron:'chnam',idn:'Tahun'},
+  {id:'ar',cat:'Waktu',word:'يوم',pron:'yaum',idn:'Hari'},
+  {id:'ar',cat:'Waktu',word:'ليل',pron:'layl',idn:'Malam'},
+  {id:'ar',cat:'Waktu',word:'صباح',pron:'sa-baah',idn:'Pagi'},
+  {id:'ar',cat:'Waktu',word:'أسبوع',pron:'us-buu',idn:'Minggu'},
+  {id:'ar',cat:'Waktu',word:'شهر',pron:'syahr',idn:'Bulan'},
+  {id:'ar',cat:'Waktu',word:'سنة',pron:'sa-na',idn:'Tahun'},
+  {id:'es',cat:'Waktu',word:'Día',pron:'di-a',idn:'Hari'},
+  {id:'es',cat:'Waktu',word:'Noche',pron:'no-che',idn:'Malam'},
+  {id:'es',cat:'Waktu',word:'Mañana',pron:'ma-nya-na',idn:'Pagi / Besok'},
+  {id:'es',cat:'Waktu',word:'Semana',pron:'se-ma-na',idn:'Minggu'},
+  {id:'es',cat:'Waktu',word:'Mes',pron:'mes',idn:'Bulan'},
+  {id:'es',cat:'Waktu',word:'Año',pron:'a-nyo',idn:'Tahun'},
+];
+
+const cats=['all',...new Set(DATA.map(d=>d.cat))];
+let activeLang='all', activeCat='all', searchTerm='';
+
+function renderTabs(){
+  document.getElementById('langTabs').innerHTML=LANGS.map(l=>`<button class="tab ${l.id} ${activeLang===l.id?'active':''}" onclick="setLang('${l.id}')">${l.label}</button>`).join('');
+}
+function renderCats(){
+  document.getElementById('catBar').innerHTML=cats.map(c=>`<button class="cat-btn ${activeCat===c?'active':''}" onclick="setCat('${c}')">${c==='all'?'Semua Kategori':c}</button>`).join('');
+}
+function getFiltered(){
+  return DATA.filter(d=>{
+    if(activeLang!=='all'&&d.id!==activeLang)return false;
+    if(activeCat!=='all'&&d.cat!==activeCat)return false;
+    if(searchTerm){const q=searchTerm.toLowerCase();return d.word.toLowerCase().includes(q)||d.idn.toLowerCase().includes(q)||d.pron.toLowerCase().includes(q);}
+    return true;
+  });
+}
+function renderStats(){
+  const f=getFiltered();
+  document.getElementById('stats').innerHTML=`
+    <div class="stat"><div class="stat-num">${f.length}</div><div class="stat-lbl">Kosakata</div></div>
+    <div class="stat"><div class="stat-num">${new Set(f.map(d=>d.id)).size}</div><div class="stat-lbl">Bahasa</div></div>
+    <div class="stat"><div class="stat-num">${new Set(f.map(d=>d.cat)).size}</div><div class="stat-lbl">Kategori</div></div>
+    <div class="stat"><div class="stat-num">${DATA.length}</div><div class="stat-lbl">Total Data</div></div>
+  `;
+}
+function renderGrid(){
+  const f=getFiltered();
+  const g=document.getElementById('grid');
+  if(!f.length){g.innerHTML='<div class="empty">Tidak ada kosakata ditemukan.</div>';return;}
+  g.innerHTML=f.map(d=>`
+    <div class="card ${d.id}">
+      <div class="card-top">
+        <span class="word">${d.word}</span>
+        <span class="badge ${d.id}">${langNames[d.id]}</span>
+      </div>
+      <div class="pronun">/ ${d.pron} /</div>
+      <div class="meaning">${d.cat}</div>
+      <div class="idn">🇮🇩 ${d.idn}</div>
+    </div>
+  `).join('');
+}
+function render(){renderTabs();renderCats();renderStats();renderGrid();}
+function setLang(l){activeLang=l;render();}
+function setCat(c){activeCat=c;render();}
+document.getElementById('search').addEventListener('input',e=>{searchTerm=e.target.value;render();});
+render();
+</script>
